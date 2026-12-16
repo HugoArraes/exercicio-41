@@ -42,3 +42,13 @@ def obter(tarefa_id: int):
     if tarefa is None:
         raise HTTPException(status_code=404, detail="Tarefa não encontrada")
     return tarefa
+
+
+@app.put("/tarefas/{tarefa_id}")
+def atualizar(tarefa_id: int, dados: TarefaUpdate):
+    tarefa = _tarefas.get(tarefa_id)
+    if tarefa is None:
+        raise HTTPException(status_code=404, detail="Tarefa não encontrada")
+    tarefa["titulo"] = dados.titulo
+    tarefa["concluida"] = dados.concluida
+    return tarefa
